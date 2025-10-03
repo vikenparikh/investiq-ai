@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  investiq-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8000"
+    environment:
+      - APP_NAME=InvestIQ AI
+      - DEBUG=false
+      - LOG_LEVEL=INFO
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ALPHA_VANTAGE_API_KEY=${ALPHA_VANTAGE_API_KEY}
+    volumes:
+      - ./backend:/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  investiq-redis:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"
+    volumes:
+      - investiq_redis_data:/data
+    restart: unless-stopped
+
+  investiq-postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=investiq
+      - POSTGRES_USER=investiq_user
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - investiq_postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  investiq-timescaledb:
+    image: timescale/timescaledb:latest-pg15
+    environment:
+      - POSTGRES_DB=investiq_timeseries
+      - POSTGRES_USER=investiq_user
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    ports:
+      - "5434:5432"
+    volumes:
+      - investiq_timeseries_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  investiq_redis_data:
+  investiq_postgres_data:
+  investiq_timeseries_data:

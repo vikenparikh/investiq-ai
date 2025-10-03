@@ -1,0 +1,127 @@
+# InvestIQ AI - Financial Intelligence Platform
+# Financial AI and Trading Technology Dependencies
+# Developed by Viken Parikh
+
+# Core Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Financial AI & ML Libraries
+torch==2.1.0
+torchvision==0.16.0
+transformers==4.35.0
+sentence-transformers==2.2.2
+scikit-learn==1.3.2
+xgboost==2.0.2
+tensorflow==2.15.0
+keras==2.15.0
+
+# Financial NLP & Sentiment Analysis
+spacy==3.7.2
+nltk==3.8.1
+textblob==0.17.1
+vaderSentiment==3.3.2
+finbert==0.1.3
+
+# Financial Data Processing
+pandas==2.1.3
+numpy==1.24.3
+scipy==1.11.4
+scikit-image==0.22.0
+
+# Financial Time Series & Forecasting
+prophet==1.1.4
+statsmodels==0.14.0
+arch==6.2.0
+ta-lib==0.4.28
+yfinance==0.2.18
+
+# Financial Vector Databases
+chromadb==0.4.18
+faiss-cpu==1.7.4
+pinecone-client==2.2.4
+
+# Financial AI Frameworks
+langchain==0.0.340
+langchain-community==0.0.10
+langchain-openai==0.0.2
+crewai==0.1.0
+llama-index==0.9.0
+llama-index-core==0.9.0
+
+# Financial Computer Vision
+opencv-python==4.8.1.78
+pillow==10.1.0
+albumentations==1.3.1
+
+# Financial Analytics & Visualization
+matplotlib==3.8.2
+seaborn==0.13.0
+plotly==5.17.0
+mplfinance==0.12.10b0
+
+# Financial MLOps
+mlflow==2.8.1
+wandb==0.16.0
+tensorboard==2.15.1
+optuna==3.4.0
+
+# Financial Reinforcement Learning
+stable-baselines3==2.2.1
+gym==0.29.1
+gymnasium==0.29.1
+
+# Financial Graph Analysis
+networkx==3.2.1
+stellargraph==1.2.1
+torch-geometric==2.4.0
+
+# Financial Web Scraping & Data Collection
+beautifulsoup4==4.12.2
+requests==2.31.0
+selenium==4.15.2
+scrapy==2.11.0
+alpha-vantage==2.3.1
+
+# Financial Security & Authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.1.2
+
+# Financial Monitoring & Logging
+prometheus-client==0.19.0
+structlog==23.2.0
+
+# Financial Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2
+pytest-cov==4.1.0
+
+# Financial Development Tools
+black==23.11.0
+flake8==6.1.0
+mypy==1.7.1
+jupyter==1.0.0
+ipykernel==6.27.1
+
+# Financial Utilities
+python-dotenv==1.0.0
+pyyaml==6.0.1
+click==8.1.7
+rich==13.7.0
+tqdm==4.66.1
+
+# Financial Database
+sqlalchemy==2.0.23
+alembic==1.13.1
+
+# Financial HTTP & API
+httpx==0.25.2
+websockets==12.0
+
+# Financial Environment
+python-multipart==0.0.6
+jinja2==3.1.2
